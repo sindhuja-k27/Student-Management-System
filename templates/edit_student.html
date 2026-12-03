@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>Edit Student</h1>
+
+    {% if errors %}
+        <div class="error-box">
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ student['name'] }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ student['email'] }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input
+                type="number"
+                name="age"
+                value="{{ student['age'] }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <input
+                type="text"
+                name="course"
+                value="{{ student['course'] }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Marks</label>
+            <input
+                type="number"
+                name="marks"
+                step="0.01"
+                value="{{ student['marks'] }}"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Student
+        </button>
+
+        <a
+            href="{{ url_for('students') }}"
+            class="btn btn-secondary"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

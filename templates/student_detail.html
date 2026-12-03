@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Student Details</h1>
+        <p>View complete student information</p>
+    </div>
+
+    <a
+        href="{{ url_for('students') }}"
+        class="btn btn-secondary"
+    >
+        Back to Students
+    </a>
+
+</div>
+
+
+<div class="form-card">
+
+    <h2>{{ student["name"] }}</h2>
+
+    <br>
+
+    <div class="student-details">
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ student["id"] }}
+        </p>
+
+        <p>
+            <strong>Name:</strong>
+            {{ student["name"] }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ student["email"] }}
+        </p>
+
+        <p>
+            <strong>Age:</strong>
+            {{ student["age"] }}
+        </p>
+
+        <p>
+            <strong>Course:</strong>
+            {{ student["course"] }}
+        </p>
+
+        <p>
+            <strong>Marks:</strong>
+            {{ student["marks"] }}
+        </p>
+
+    </div>
+
+    <br>
+
+    <a
+        href="{{ url_for('edit_student', id=student['id']) }}"
+        class="btn btn-edit"
+    >
+        Edit Student
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+    <h1>Students</h1>
+    <p>Manage student records</p>
+</div>
+
+<a href="{{ url_for('add_student') }}" class="btn btn-primary">
+    + Add Student
+</a>
+
+</div>
+
+<div class="search-card">
+
+<form method="GET" action="{{ url_for('students') }}">
+
+    <input
+        type="text"
+        id="studentSearch"
+        name="search"
+        placeholder="Search by name, email or course..."
+        value="{{ search }}"
+    >
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    {% if search %}
+        <a href="{{ url_for('students') }}" class="btn btn-secondary">
+            Clear
+        </a>
+    {% endif %}
+
+</form>
+
+
+</div>
+
+<div class="table-card">
+
+
+<table id="studentTable">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student["id"] }}</td>
+
+            <td>{{ student["name"] }}</td>
+
+            <td>{{ student["email"] }}</td>
+
+            <td>{{ student["age"] }}</td>
+
+            <td>{{ student["course"] }}</td>
+
+            <td>{{ student["marks"] }}</td>
+
+            <td class="actions">
+
+                <a
+                    href="{{ url_for('student_detail', id=student['id']) }}"
+                    class="btn btn-view"
+                >
+                    View
+                </a>
+
+                <a
+                    href="{{ url_for('edit_student', id=student['id']) }}"
+                    class="btn btn-edit"
+                >
+                    Edit
+                </a>
+
+                <form
+                    action="{{ url_for('delete_student', id=student['id']) }}"
+                    method="POST"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn btn-delete delete-button"
+                    >
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7" class="empty">
+
+                {% if search %}
+                    No students found for "{{ search }}".
+                {% else %}
+                    No students found.
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% endblock %}
